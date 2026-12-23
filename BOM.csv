@@ -1,0 +1,53 @@
+status,group,item,need,own,cost_usd,use_or_link
+buy,Standard parts,"18 mm snap-off blades, 0.5 mm thick, 8 segments, 60 deg, 10 pack",4 segments (half of one blade),0,5.45,https://sourceabilityone.com/products/nsn6218439-heavy-duty-utility-knife-replacement-snap-off-blades-ea
+buy,Standard parts,"624ZZ bearing 4x13x5 mm, 10 pack",6,0,8.78,https://www.harfington.com/products/p-1886385
+buy,Standard parts,"MK8-style brass feed gear, 5 mm bore, 11 mm OD, 11 mm tall, 5 pack",2,0,7.37,https://www.harfington.com/products/p-1108003
+buy,Standard parts,"Compression spring, 1.0 mm wire, 8 mm OD, 20 mm long, 10 pack",3,0,7.25,https://www.yardandfern.com/product/compression-springs-wire-dia-1mm-od-8mm-l-10-305mm-304-stainless-steel-spring/
+owned,Motion,NEMA 17 stepper,2,2,0.00,Feed and pull-back wheels
+owned,Motion,MG996R servo with disc horn,1,8,0.00,Jaw cam
+owned,Motion,MS18 micro servo with single-arm horn,3,10,0.00,"Wire selector, two pinch lifters"
+owned,Motion,Dowel pin 6x30 mm,2,25,0.00,Jaw pivots
+owned,Fasteners,M2x6 socket head screw,9,20,0.00,"Lids, small servos"
+owned,Fasteners,M2x8 socket head screw,5,20,0.00,"Drag screws, selector crank"
+owned,Fasteners,M2x12 socket head screw,4,20,0.00,Cam to servo horn
+owned,Fasteners,M3x8 socket head screw,19,20,0.00,"Motors, blade clamps, blade servo"
+owned,Fasteners,M3x12 socket head screw,10,20,0.00,Plates to base
+owned,Fasteners,M4x14 socket head screw,2,20,0.00,Idler axles
+owned,Fasteners,M4x20 socket head screw,2,20,0.00,Cam bearing axles
+owned,Fasteners,M4x25 socket head screw,2,15,0.00,Pinch arm pivots
+owned,Fasteners,M4x35 socket head screw,1,15,0.00,Frame tie
+owned,Fasteners,M2 hex nut,5,140,0.00,"Cam horn, crank pin"
+owned,Fasteners,M3 hex nut,10,140,0.00,Trapped in the plate feet
+owned,Fasteners,M4 hex nut,9,220,0.00,"Axles, pivots, tie"
+owned,Fasteners,M3x6 heat-set insert,10,30,0.00,"6 in the jaws, 4 in the servo mount"
+owned,Fasteners,M2x4 heat-set insert,13,30,0.00,"Lids, drag screws, small servo mounts"
+owned,Electronics,ESP32 DevKit V1,1,1,0.00,Controller
+owned,Electronics,A4988 stepper driver,2,5,0.00,One per NEMA 17
+owned,Electronics,LM2596 buck converter,2,5,0.00,"6.0 V jaw servo, 5.2 V small servos"
+owned,Electronics,1000 uF 25 V capacitor,4,10,0.00,Drivers and servo rails
+owned,Electronics,"12 V battery, 5 A",1,1,0.00,Main power
+owned,Electronics,DC barrel jack to wires,1,1,0.00,Battery lead
+owned,Electronics,Inline fuse holder + 5 A fuse,1,4,0.00,On battery +
+owned,Electronics,1:5 lever connector,2,2,0.00,12 V + and GND split
+owned,Electronics,1:4 lever connector,2,2,0.00,5.2 V and GND to small servos
+owned,Electronics,830-point breadboard,1,1,0.00,ESP32 and drivers
+owned,Electronics,Tactile push button,3,5,0.00,"Start, wire select, stop"
+owned,Electronics,Dupont wires,40,1000,0.00,Signals
+owned,Electronics,USB-A to USB-C cable,1,1,0.00,ESP32 power and upload
+print,Printed parts,base,1,0,0.00,PLA 117.0x62.0x9.5
+print,Printed parts,frame_down,1,0,0.00,PLA 112.0x64.5x9.5
+print,Printed parts,frame_up,1,0,0.00,PLA 79.0x39.2x5.2
+print,Printed parts,tie_spacer,1,0,0.00,PLA 8.0x8.0x20.9
+print,Printed parts,slug_tray,1,0,0.00,PLA 16.6x74.0x8.0
+print,Printed parts,selector_bracket,1,0,0.00,PLA 39.0x50.0x5.2
+print,Printed parts,jaw_left,1,0,0.00,PLA 97.5x42.9x20.7
+print,Printed parts,jaw_right,1,0,0.00,PLA 97.5x42.9x20.7
+print,Printed parts,clamp_bar,2,0,0.00,PLA 36.0x8.8x3.0
+print,Printed parts,blade_cam,1,0,0.00,PLA 35.5x35.4x10.0
+print,Printed parts,motor_plate,2,0,0.00,PLA 55.9x85.0x19.4
+print,Printed parts,pinch_arm,2,0,0.00,PLA 25.6x45.7x6.5
+print,Printed parts,lift_cam,2,0,0.00,PLA 20.2x20.7x5.6
+print,Printed parts,shuttle,1,0,0.00,PLA 38.3x25.2x31.3
+print,Printed parts,lid_nose,1,0,0.00,PLA 7.2x25.2x2.6
+print,Printed parts,lid_rear,1,0,0.00,PLA 13.3x25.2x4.1
+print,Printed parts,coupon,1,0,0.00,PLA 62.0x42.0x6.0

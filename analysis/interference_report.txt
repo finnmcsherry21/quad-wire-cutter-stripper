@@ -1,0 +1,12 @@
+bodies 125 not manifold: none
+== static, feed pose, all non-fastener pairs: overlaps > 0.05 mm3: none
+== fasteners vs everything: overlaps > 0.05 mm3: none
+== motion sweeps (every pair of bodies in different moving groups, fasteners included)
+   blade cam 0-166 deg (open, score, cut): 84 poses, overlaps: none
+   both pinch arms closed (1 mm wire) to open: 35 poses, overlaps: none
+   shuttle travel with pinch open: 25 poses, overlaps: none
+   4 lanes x pinch on 1.0-3.0 mm wire x jaws open/strip/cut: 36 poses, overlaps: none
+== wire path clearance
+   4 lanes x 1.0 / 2.0 / 3.0 mm wire, pinches open, jaws open: none
+   3.0 mm idle wires beside a driven 1.0 mm wire: none
+RESULT PASS
