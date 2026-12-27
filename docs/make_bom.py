@@ -28,7 +28,7 @@ L = ["# Bill of materials", "", f"**Parts to buy: ${T:.2f}** before shipping and
 L += [f"| [{a}]({u}) | {n} | ${c:.2f} |" for a, n, c, u in BUY]+["", "The spring listing covers several lengths. Pick 20 mm and check its price.", "",
   "Not found in the inventory: solder, 18-22 AWG hookup wire for motor and servo power, and a dab of plastic-safe grease for the cam. They are not in the total.", "", "## Already owned ($0)", "", "| Group | Part | Need | Own | Use |", "|---|---|---|---|---|"]
 L += [f"| {g} | {a} | {n} | {o} | {u} |" for g, a, n, o, u in O]+["", "## Printed parts, PLA", "", "| Part | Qty | Size mm |", "|---|---|---|"]+[f"| {p['name']} | {p['qty']} | {' x '.join(map(str, p['dim']))} |" for p in P]
-L += ["", f"Sliced total: {S['g'][0]:.0f} g on plate 1 and {S['g'][1]:.0f} g on plate 2, {sum(S['g']):.0f} g in all. PrusaSlicer estimate with P2S-like settings: {S['t'][0]} and {S['t'][1]}. No supports."]
+L += ["", f"Sliced total: {S['g'][0]:.0f} g on plate 1 and {S['g'][1]:.0f} g on plate 2, {sum(S['g']):.0f} g in all. PrusaSlicer estimate with P2S-like settings: {S['t'][0]} and {S['t'][1]}. No supports.", "", "Print jaw_left, jaw_right and blade_cam at 100 % infill. That adds a few tens of grams to the total above."]
 open(R+"/BOM.md", "w").write("\n".join(L)+"\n")
 with open(R+"/BOM.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow("status,group,item,need,own,cost_usd,use_or_link".split(","))

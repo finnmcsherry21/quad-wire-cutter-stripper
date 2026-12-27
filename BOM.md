@@ -74,3 +74,5 @@ Not found in the inventory: solder, 18-22 AWG hookup wire for motor and servo po
 | coupon | 1 | 62.0 x 42.0 x 6.0 |
 
 Sliced total: 106 g on plate 1 and 67 g on plate 2, 174 g in all. PrusaSlicer estimate with P2S-like settings: 4h 11m 7s and 2h 59m 41s. No supports.
+
+Print jaw_left, jaw_right and blade_cam at 100 % infill. That adds a few tens of grams to the total above.

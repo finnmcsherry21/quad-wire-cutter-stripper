@@ -4,7 +4,7 @@ A small 3D-printed machine that holds four wires, cuts one to a set length and s
 
 ![Overview](renders/assembly_iso.png)
 
-**Status:** CAD and hand calculations only. Nothing has been printed, wired or run.
+**Status:** CAD, calculations and firmware. The firmware compiles and its motion sequence passes a PC simulation. Nothing has been printed, wired or run.
 
 | | |
 |---|---|
@@ -26,11 +26,11 @@ A small 3D-printed machine that holds four wires, cuts one to a set length and s
 Positions are along the wire, with the blades at 0 and + downstream.
 
 1. Shuttle lines up the wire. The first pinch closes.
-2. **Leading end:** feed the tip to +1 bite. Close to the strip gap. Pull back 3 mm more than the bite. Open, and the scrap drops. Repeat until the strip length is reached.
+2. **Leading end:** feed the tip to +1 bite. Close to the strip gap. Pull back until the wire end is 3 mm behind the blades. Open, and the scrap drops. Repeat until the strip length is reached.
 3. Feed until the insulation is past the second wheel (+30 mm). Close the second pinch. Feed to the finished length.
 4. **Cut.** Both wheels hold the wire.
 5. First wheel pulls the supply back to -25 mm, inside the shuttle.
-6. **Trailing end:** the second wheel backs the piece up by 1 bite. Close to the strip gap. Pull forward 3 mm more than the bite. Open. Repeat until the strip length is reached.
+6. **Trailing end:** the second wheel backs the piece up by 1 bite. Close to the strip gap. Pull forward until the wire end is 3 mm past the blades. Open. Repeat until the strip length is reached.
 7. Second wheel ejects the wire.
 
 ## Starting settings
@@ -55,13 +55,24 @@ The V gap is measured root to root. Tune it on scrap wire.
 | 13 | Both A4988 ENABLE | 21 / 22 | Feed / pull-back pinch servo |
 | 32 / 33 | Start / wire select | 4 | Stop |
 
-Power: 12 V battery, 5 A fuse, both A4988 drivers and two LM2596 boards (6.0 V jaw servo, 5.2 V small servos). USB powers the ESP32. All grounds join. No firmware is included yet.
+Power: 12 V battery, 5 A fuse, both A4988 drivers and two LM2596 boards (6.0 V jaw servo, 5.2 V small servos). USB powers the ESP32. All grounds join. Set each A4988 to 0.7 A (`Vref` 0.56 V with R100 sense resistors).
+
+## Firmware
+
+Open `firmware/quad_wire_stripper/quad_wire_stripper.ino` in Arduino IDE with the esp32 board package 4.x, select **ESP32 Dev Module** and upload. No libraries are needed.
+
+1. **First run with no blades and no wire.** At 115200 baud, send `jaw 0`, `jaw 90`, `jaw 166`, `pinch 1`, `pinch 0` and `lane 1` to `lane 4`. Fit each servo horn to match, then correct the pulse constants at the top of the file.
+2. Send `feed 100` and measure. Flip `UP_REVERSE` or set `FEED_TRIM` if needed. Check the second wheel's direction (`DN_REVERSE`) with scrap wire.
+3. Push all four wires in until they are flush with the shuttle nose.
+4. Set a job, for example `awg 22`, `strip 10`, `length 100`, `count 5`, then press START or send `run`.
+5. After a stop, clear the wire, push it flush again and send `loaded`.
 
 ## Check before printing everything
 
+- **Print both jaws and the blade cam at 100 % infill.** In Bambu Studio, select those objects and set their sparse infill density. At 25 % they flex too much to finish a 16 AWG cut.
 - Print the coupon first: blade pocket, pin bores, insert holes and small-servo window.
 - Measure the blade segment: 12.5 mm long, 17.7 to 18 mm wide, 0.5 mm thick, 60 degree snap angle. Shim a narrower blade with tape.
 - Measure the NEMA 17 shaft. It needs to be at least 20 mm long.
 - The blades are exposed. Unplug the battery before reaching in. The stop button only stops the signals.
 
-Margins and assumptions are in [FORCES.md](analysis/FORCES.md). The overlap check is in [interference_report.txt](analysis/interference_report.txt).
+Stiffness, heat, power, vibration and wear are in [ENGINEERING_ANALYSIS.md](docs/ENGINEERING_ANALYSIS.md). Force tables are in [FORCES.md](analysis/FORCES.md). The overlap check is in [interference_report.txt](analysis/interference_report.txt).
