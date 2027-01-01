@@ -1,0 +1,400 @@
+{
+  "version": "V4",
+  "passed": true,
+  "checks": [
+    {
+      "domain": "Stress (FEA)",
+      "check": "Jaw follower arm von Mises (16 AWG, fine Q4 mesh)",
+      "value": "10.48 MPa",
+      "limit": "31.0 MPa (Z-limit)",
+      "margin": "2.96x",
+      "status": "PASS"
+    },
+    {
+      "domain": "FEA Convergence",
+      "check": "2-mesh independence (300 vs 1200 Q4, disp / VM)",
+      "value": "0.49% / 0.38%",
+      "limit": "< 4.0%",
+      "margin": "Converged",
+      "status": "PASS"
+    },
+    {
+      "domain": "Stiffness",
+      "check": "Jaw stiffness (16 AWG, 4-5 walls / 25% infill PLA)",
+      "value": "2.42x",
+      "limit": ">= 1.5x",
+      "margin": "2.42x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Actuator",
+      "check": "Jaw MG996R cut torque (16 AWG @ 6.0 V / 4.8 V)",
+      "value": "0.579 N m",
+      "limit": "1.08 / 0.92 N m",
+      "margin": "1.87x / 1.59x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Grip",
+      "check": "Worst feed-wheel grip (16 AWG PVC, mu=0.65 / 0.75)",
+      "value": "1.97x / 2.27x",
+      "limit": ">= 1.8x",
+      "margin": "1.97x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Actuator",
+      "check": "Feed NEMA 17 torque @ 0.7 A (16 AWG PVC)",
+      "value": "2.00x",
+      "limit": ">= 1.5x",
+      "margin": "2.00x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Actuator",
+      "check": "MS18 pinch-lift servo torque & spring coil-bind",
+      "value": "0.091 N m / 1.63 mm",
+      "limit": "0.176 N m / >1.0 mm",
+      "margin": "1.93x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Contact",
+      "check": "Blade cam Hertz contact stress (16 AWG, 15 mm cam)",
+      "value": "56.1 MPa",
+      "limit": "96.0 MPa (yield)",
+      "margin": "1.71x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Contact",
+      "check": "Pin-in-plastic bearing pressure (6 mm jaw / M4 pinch)",
+      "value": "10.5 / 4.0 MPa",
+      "limit": "31.0 MPa",
+      "margin": "2.94x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Bearing",
+      "check": "624ZZ cam follower L10 life (3x per jaw)",
+      "value": "4.92e9 rev",
+      "limit": "> 1e6 rev",
+      "margin": "> 4900x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Fatigue",
+      "check": "65Mn 1.2x9x25 spring Goodman fatigue & PLA jaw life",
+      "value": "SF=1.55 / 10.5 MPa",
+      "limit": "SF>=1.5 / <12 MPa",
+      "margin": "1.55x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Creep",
+      "check": "Pinch arm sustained preload bending stress",
+      "value": "3.27 MPa",
+      "limit": "< 10.0 MPa",
+      "margin": "3.05x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Buckling",
+      "check": "0.5 mm steel blade Euler buckling & spring L0/D",
+      "value": "437 MPa / 3.21",
+      "limit": "3170 MPa / <4.0",
+      "margin": "7.27x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Tolerance",
+      "check": "Wire-path radial stack-up (RSS vs 0.04 mm clearance)",
+      "value": "0.0262 mm (WC 0.0579)",
+      "limit": "<= 0.040 mm",
+      "margin": "1.53x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Wear",
+      "check": "PLA blade cam wear after 10,000 wire cycles",
+      "value": "0.0002 mm",
+      "limit": "< 0.10 mm",
+      "margin": "> 100x",
+      "status": "PASS"
+    },
+    {
+      "domain": "Thermal",
+      "check": "PLA at NEMA 17 motor plate (0.7 A, 30 C ambient)",
+      "value": "37.5 C",
+      "limit": "<= 50.0 C",
+      "margin": "+12.5 K",
+      "status": "PASS"
+    },
+    {
+      "domain": "Vibration",
+      "check": "Strip step rate vs pinch-arm 1st resonance",
+      "value": "50.9 Hz vs 108 Hz",
+      "limit": ">= 30% sep",
+      "margin": "52.8%",
+      "status": "PASS"
+    },
+    {
+      "domain": "Kinematics",
+      "check": "Full-sweep 3D CAD interference (66 extreme pose pairs)",
+      "value": "0 collisions",
+      "limit": "0 collisions",
+      "margin": "PASS",
+      "status": "PASS"
+    },
+    {
+      "domain": "Electrical",
+      "check": "12 V battery current (1 servo stall / all stalled)",
+      "value": "1.81 A / 2.88 A",
+      "limit": "5.0 A fuse",
+      "margin": "1.74x",
+      "status": "PASS"
+    }
+  ],
+  "gauges": [
+    {
+      "awg": 26,
+      "area_mm2": 0.128,
+      "cond_mm": 0.48,
+      "od_pvc": 1.3,
+      "od_sil": 1.5,
+      "F_cut_N": 32.0,
+      "T_cam_Nm": 0.0776,
+      "m_servo_6V": 13.91,
+      "m_servo_48V": 11.85,
+      "m_stiff_walls": 12.22,
+      "m_stiff_solid": 20.37,
+      "hertz_MPa": 17.54,
+      "servo_deg": 113.8,
+      "bite_mm": 10,
+      "PVC": {
+        "pull_N": 10.71,
+        "N_pinch": 40.32,
+        "m_grip_065": 2.45,
+        "m_grip_075": 2.82,
+        "m_motor": 3.27
+      },
+      "silicone": {
+        "pull_N": 5.75,
+        "N_pinch": 42.76,
+        "m_grip_065": 4.84,
+        "m_grip_075": 5.58,
+        "m_motor": 6.09
+      }
+    },
+    {
+      "awg": 24,
+      "area_mm2": 0.205,
+      "cond_mm": 0.61,
+      "od_pvc": 1.42,
+      "od_sil": 1.6,
+      "F_cut_N": 51.25,
+      "T_cam_Nm": 0.1103,
+      "m_servo_6V": 9.79,
+      "m_servo_48V": 8.34,
+      "m_stiff_walls": 8.64,
+      "m_stiff_solid": 14.4,
+      "hertz_MPa": 22.19,
+      "servo_deg": 105.8,
+      "bite_mm": 8,
+      "PVC": {
+        "pull_N": 11.31,
+        "N_pinch": 41.78,
+        "m_grip_065": 2.4,
+        "m_grip_075": 2.77,
+        "m_motor": 3.09
+      },
+      "silicone": {
+        "pull_N": 5.96,
+        "N_pinch": 43.98,
+        "m_grip_065": 4.8,
+        "m_grip_075": 5.54,
+        "m_motor": 5.87
+      }
+    },
+    {
+      "awg": 22,
+      "area_mm2": 0.326,
+      "cond_mm": 0.76,
+      "od_pvc": 1.6,
+      "od_sil": 1.7,
+      "F_cut_N": 81.5,
+      "T_cam_Nm": 0.1616,
+      "m_servo_6V": 6.68,
+      "m_servo_48V": 5.69,
+      "m_stiff_walls": 6.16,
+      "m_stiff_solid": 10.27,
+      "hertz_MPa": 27.99,
+      "servo_deg": 96.0,
+      "bite_mm": 6,
+      "PVC": {
+        "pull_N": 11.87,
+        "N_pinch": 43.98,
+        "m_grip_065": 2.41,
+        "m_grip_075": 2.78,
+        "m_motor": 2.95
+      },
+      "silicone": {
+        "pull_N": 6.08,
+        "N_pinch": 45.2,
+        "m_grip_065": 4.84,
+        "m_grip_075": 5.58,
+        "m_motor": 5.76
+      }
+    },
+    {
+      "awg": 20,
+      "area_mm2": 0.518,
+      "cond_mm": 0.92,
+      "od_pvc": 1.78,
+      "od_sil": 1.8,
+      "F_cut_N": 129.5,
+      "T_cam_Nm": 0.2429,
+      "m_servo_6V": 4.45,
+      "m_servo_48V": 3.79,
+      "m_stiff_walls": 4.37,
+      "m_stiff_solid": 7.28,
+      "hertz_MPa": 35.28,
+      "servo_deg": 85.1,
+      "bite_mm": 5,
+      "PVC": {
+        "pull_N": 12.92,
+        "N_pinch": 46.17,
+        "m_grip_065": 2.32,
+        "m_grip_075": 2.68,
+        "m_motor": 2.71
+      },
+      "silicone": {
+        "pull_N": 6.39,
+        "N_pinch": 46.41,
+        "m_grip_065": 4.72,
+        "m_grip_075": 5.45,
+        "m_motor": 5.48
+      }
+    },
+    {
+      "awg": 18,
+      "area_mm2": 0.823,
+      "cond_mm": 1.2,
+      "od_pvc": 2.03,
+      "od_sil": 2.3,
+      "F_cut_N": 205.75,
+      "T_cam_Nm": 0.3722,
+      "m_servo_6V": 2.9,
+      "m_servo_48V": 2.47,
+      "m_stiff_walls": 3.28,
+      "m_stiff_solid": 5.47,
+      "hertz_MPa": 44.47,
+      "servo_deg": 65.9,
+      "bite_mm": 4,
+      "PVC": {
+        "pull_N": 14.93,
+        "N_pinch": 49.22,
+        "m_grip_065": 2.14,
+        "m_grip_075": 2.47,
+        "m_motor": 2.34
+      },
+      "silicone": {
+        "pull_N": 8.32,
+        "N_pinch": 52.51,
+        "m_grip_065": 4.1,
+        "m_grip_075": 4.73,
+        "m_motor": 4.21
+      }
+    },
+    {
+      "awg": 16,
+      "area_mm2": 1.31,
+      "cond_mm": 1.5,
+      "od_pvc": 2.34,
+      "od_sil": 3.0,
+      "F_cut_N": 327.5,
+      "T_cam_Nm": 0.5786,
+      "m_servo_6V": 1.87,
+      "m_servo_48V": 1.59,
+      "m_stiff_walls": 2.42,
+      "m_stiff_solid": 4.04,
+      "hertz_MPa": 56.11,
+      "servo_deg": 47.1,
+      "bite_mm": 3,
+      "PVC": {
+        "pull_N": 17.52,
+        "N_pinch": 53.0,
+        "m_grip_065": 1.97,
+        "m_grip_075": 2.27,
+        "m_motor": 2.0
+      },
+      "silicone": {
+        "pull_N": 10.69,
+        "N_pinch": 61.04,
+        "m_grip_065": 3.71,
+        "m_grip_075": 4.28,
+        "m_motor": 3.27
+      }
+    }
+  ],
+  "fea": {
+    "coarse": {
+      "nx": 30,
+      "ny": 10,
+      "elements": 300,
+      "nodes": 341,
+      "aspect_ratio": 1.05,
+      "max_vm_MPa": 10.518,
+      "tip_disp_mm": 0.6293,
+      "rx_N": 0.0,
+      "ry_N": -229.25,
+      "eq_err_N": 7.923688372102333e-10
+    },
+    "fine": {
+      "nx": 60,
+      "ny": 20,
+      "elements": 1200,
+      "nodes": 1281,
+      "aspect_ratio": 1.05,
+      "max_vm_MPa": 10.478,
+      "tip_disp_mm": 0.6324,
+      "rx_N": 0.0,
+      "ry_N": -229.25,
+      "eq_err_N": 3.1119498089537956e-09
+    },
+    "disp_conv_pct": 0.49,
+    "vm_conv_pct": 0.382
+  },
+  "tolerance_stack": {
+    "terms": [
+      [
+        "Servo deadband + gear play (1.5 deg)",
+        0.010895206539357756
+      ],
+      [
+        "Blade pocket seating (after clamp)",
+        0.015
+      ],
+      [
+        "Jaw pivot pin radial play (self-centered by V)",
+        0.012
+      ],
+      [
+        "Cam follower radial runout (624ZZ)",
+        0.01
+      ],
+      [
+        "Shuttle groove center (absorbed by V-blade)",
+        0.01
+      ]
+    ],
+    "rss_mm": 0.02622,
+    "wc_mm": 0.0579
+  },
+  "electrical": {
+    "I_motors_12V": 0.189,
+    "I_one_servo_stall": 1.81,
+    "I_all_stall": 2.88,
+    "fuse_A": 5.0
+  }
+}

@@ -9,6 +9,13 @@
  *   jaw 0..166     move the blade cam   pinch 0|1   both pinches (1 = closed)
  *   feed 100       feed wheel only, mm   off   release servos and motors   status
  * Serial is not read during a run. Only the STOP button stops one.
+ *
+ * Mini Factory link (mf_link.h): JSON lines on the same USB serial port, e.g.
+ *   {"cmd":"arm","awg":22,"strip_mm":10,"length_mm":100,"count":5,"lane":1}  -> token
+ *   {"cmd":"cut","token":"...","slide_confirmed":true}                      -> starts
+ *   {"cmd":"status"}   {"cmd":"abort"}   {"cmd":"loaded","lane":1}
+ * The same JSON works over Wi-Fi HTTP (/api/status, /api/arm, /api/cut, /api/abort) and MQTT when
+ * link_config.h has a Wi-Fi name. USB serial and Wi-Fi are both polled during a run, so abort works.
  */
 #include <Arduino.h>
 #include "cycle.h"
@@ -18,7 +25,8 @@ constexpr int UP_STEP = 25, UP_DIR = 26, DN_STEP = 27, DN_DIR = 23, EN = 13;
 constexpr int SV_JAW = 18, SV_SEL = 19, SV_UP = 21, SV_DN = 22;
 constexpr int BTN_START = 32, BTN_LANE = 33, BTN_STOP = 4;
 // Better: wire STOP to the NC contact of a limit switch and set this true. A broken wire then stops the machine.
-constexpr bool STOP_NORMALLY_CLOSED = false;
+// V4: default true for series NC E-stop + V-153-1C25 blade-guard safety interlock on GPIO 4
+constexpr bool STOP_NORMALLY_CLOSED = true;
 
 // ---- set these on the bench ----
 constexpr bool UP_REVERSE = false, DN_REVERSE = false;    // flip if positive feed runs the wrong way
@@ -32,7 +40,10 @@ constexpr float STEPS_PER_MM = 200 * 16 / (2 * PI * 5.0f);  // 101.9
 constexpr float FEED_SPEED = 40, STRIP_SPEED = 8;           // mm/s
 constexpr float ACCEL = 300;                                // mm/s2
 constexpr float JAW_DEG_S = 180, CUT_DEG_S = 90;            // slow cut keeps servo current down
-constexpr float CAM_CUT = 166;
+constexpr float CAM_CUT = 174;
+
+void pollLinks();   // mf_link.h: USB serial JSON + Wi-Fi, safe to call inside motion waits
+void mfPieceStart(); void mfPieceDone(float secs); void mfJobStart(); void mfJobEnd(bool ok); void mfRunPending(); void mfSetup();
 
 Job job = {22, 10, 100};
 int batch = 1, lane = 0;
@@ -48,7 +59,7 @@ bool stopPressed() {
   if (micros() - t0 > 3000) stopped = true;      // 3 ms filter against motor noise
   return stopped;
 }
-bool waitMs(uint32_t ms) { for (uint32_t t = millis(); millis() - t < ms;) { if (stopPressed()) return false; delay(1); } return true; }
+bool waitMs(uint32_t ms) { for (uint32_t t = millis(); millis() - t < ms;) { pollLinks(); if (stopPressed()) return false; delay(1); } return true; }
 
 // ---- servos: 50 Hz, 14 bit ----
 void servoUs(int pin, float us) { ledcWrite(pin, (uint32_t)lroundf(us * 16384 / 20000)); }
@@ -64,7 +75,24 @@ bool moveJaw(float deg, float speed) {
 }
 
 // ---- steppers ----
-void motors(bool on) { digitalWrite(EN, on ? LOW : HIGH); }
+uint32_t motorOnStartMs = 0, motorAccumMs = 0;
+void motors(bool on) {
+  static bool wasOn = false;
+  uint32_t now = millis();
+  if (on && !wasOn) motorOnStartMs = now;
+  if (!on && wasOn) motorAccumMs += (now - motorOnStartMs);
+  wasOn = on;
+  digitalWrite(EN, on ? LOW : HIGH);
+}
+bool thermalCooldownIfNeeded() {
+  if (motorAccumMs >= 45000UL) {
+    motors(false);
+    Serial.println("INFO thermal cooldown (10 s) to keep PLA motor plates < 50 C");
+    motorAccumMs = 0;
+    return waitMs(10000);
+  }
+  return true;
+}
 struct Machine {
   bool jawOpen() { return moveJaw(0, JAW_DEG_S); }
   bool jawStrip(float deg) { return moveJaw(deg, JAW_DEG_S); }
@@ -82,8 +110,9 @@ struct Machine {
     digitalWrite(UP_DIR, (up > 0) != UP_REVERSE); digitalWrite(DN_DIR, (dn > 0) != DN_REVERSE);
     if (!waitMs(5)) return false;
     const float vmax = speed * STEPS_PER_MM, a = ACCEL * STEPS_PER_MM, v0 = 150;
-    uint32_t next = micros();
+    uint32_t next = micros(), tStartMs = millis();
     for (long i = 0; i < n; i++) {
+      if ((i & 63) == 0) pollLinks();
       if (stopPressed()) return false;
       float v = min(vmax, sqrtf(v0 * v0 + 2 * a * min(i, n - 1 - i)));
       if (i < nu) digitalWrite(UP_STEP, HIGH);
@@ -117,16 +146,20 @@ bool selectLane(int l) {
 void runBatch() {
   if (!validJob(job)) { Serial.printf("ERR job. awg 26-16 even, strip 10-20, length at least %.0f\n", minLength(job.strip)); return; }
   stopped = false;
-  if (!homed) { if (!selectLane(lane)) { makeSafe("STOP"); return; } homed = true; }
+  if (!homed) { if (!selectLane(lane)) { makeSafe("STOP"); mfJobEnd(false); return; } homed = true; }
+  mfJobStart();
   for (int i = 0; i < batch; i++) {
     uint32_t t = millis();
+    mfPieceStart();
     if (!runCycle(machine, job, supplyX[lane], STRIP_SPEED, FEED_SPEED)) {
       makeSafe("clear the wire, push it flush with the shuttle nose, then send 'loaded'");
-      homed = false; supplyX[lane] = NAN; return;
+      homed = false; supplyX[lane] = NAN; mfJobEnd(false); return;
     }
+    mfPieceDone((millis() - t) / 1000.0f);
     Serial.printf("DONE %d/%d %.1f s\n", i + 1, batch, (millis() - t) / 1000.0f);
   }
   motors(false);
+  mfJobEnd(true);
 }
 bool ready() { if (!isnan(supplyX[lane])) return true; Serial.println("ERR wire position unknown. Reload it and send 'loaded'"); return false; }
 
@@ -162,11 +195,15 @@ void setup() {
   for (int p : {SV_JAW, SV_SEL, SV_UP, SV_DN}) ledcAttach(p, 50, 14);
   servoUs(SV_JAW, JAW_US0);                                               // blades open, nothing else moves
   Serial.println("Quad wire stripper ready. Blades are exposed: unplug the battery before reaching in.");
+  mfSetup();
 }
 void loop() {
   static bool a = true, b = true; static String line;                      // true: a button held at boot is ignored
   if (pressed(BTN_START, a) && ready()) runBatch();
   if (pressed(BTN_LANE, b)) { stopped = false; homed = selectLane((lane + 1) % 4); }
-  while (Serial.available()) { char c = Serial.read(); if (c == '\n' || c == '\r') { if (line.length()) command(line); line = ""; } else if (line.length() < 40) line += c; }
+  pollLinks();          // USB serial (text commands and Mini Factory JSON) + Wi-Fi HTTP/MQTT
+  mfRunPending();       // a slide-confirmed Mini Factory job starts here
   delay(2);
 }
+
+#include "mf_link.h"

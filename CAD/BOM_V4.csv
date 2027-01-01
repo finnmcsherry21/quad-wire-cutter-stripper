@@ -1,0 +1,62 @@
+Item,Part_Name,Spec_or_MPN,Category,Qty,Owned_in_Tracker,Supplier,Product_URL,Unit_Price_USD,Ext_Price_USD,Est_Shipping_USD,Est_Delivery_Days,Notes
+1,"18 mm snap-off utility blades, 0.5 mm thick, 8 segments, 60 deg, 10-pack",NSN 5110-01-621-8439,Standard parts,4 segments (1 pack),No,sourceabilityone.com,https://sourceabilityone.com/products/nsn6218439-heavy-duty-utility-knife-replacement-snap-off-blades-ea,5.45,5.45,not stated,not stated,"BUY; verified live Jan 1, 2027"
+2,"624ZZ deep-groove ball bearing, 4x13x5 mm, chrome steel, 10-pack",XiKe 624ZZ 10-Pack,Standard parts,8 used (1 pack),No,amazon.com,https://www.amazon.com/dp/B07JHKK44G,9.99,9.99,not stated,not stated,"BUY; V4 uses 6 cam followers (3/jaw for 15 mm cam) + 2 idlers = 8 of 10-pack; verified live Jan 1, 2027"
+3,"Hardened stainless steel MK8 drive gear, 5 mm bore, 11 mm OD, 11 mm tall",Uxcell MK8 Steel 5mm,Standard parts,2,No,harfington.com,https://www.harfington.com/products/p-1088004,6.81,13.62,not stated,not stated,"BUY; V4 hardened steel upgrade from brass MK8 for >=2.0x grip margin; verified live Jan 1, 2027"
+4,"Compression spring, 1.2 mm wire, 9 mm OD, 25 mm long, 61.8 N rated, 10-pack",Harfington 1.2x9x25,Standard parts,3 used (1 pack),No,harfington.com,https://www.harfington.com/products/p-1052908,9.02,9.02,not stated,not stated,"BUY; V4 upgrade from 1.0x8x20 for Goodman fatigue SF=1.55x & 1.63 mm coil-bind margin; verified live Jan 1, 2027"
+5,"USB-C panel-mount extension, male to female, 20 cm, 17 mm screw pitch",MODDIY USB31-C-PM,Mini Factory link,1,No,moddiy.com,https://www.moddiy.com/products/5836/USB-3.1-Type-C-Male-to-Female-Extension-Cable-with-Panel-Mount-20cm.html,14.99,14.99,0.00,not stated,"BUY; Option B wired bulkhead in link dock rear wall"
+6,NEMA 17 stepper,Feed and pull-back wheels,Motion,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Feed and pull-back wheels
+7,MG996R servo with disc horn,Jaw cam,Motion,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Jaw cam
+8,MS18 micro servo with single-arm horn,"Wire selector, two pinch lifters",Motion,3,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; Wire selector, two pinch lifters"
+9,Dowel pin 6x30 mm,Jaw pivots,Motion,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Jaw pivots
+10,M2x6 socket head screw,"Lids, small servos",Fasteners,9,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; Lids, small servos"
+11,M2x8 socket head screw,"Drag screws, selector crank",Fasteners,5,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; Drag screws, selector crank"
+12,M2x12 socket head screw,Cam to servo horn,Fasteners,4,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Cam to servo horn
+13,M3x8 socket head screw,"Motors, blade clamps, blade servo",Fasteners,19,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; Motors, blade clamps, blade servo"
+14,M3x12 socket head screw,Plates to base,Fasteners,10,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Plates to base
+15,M4x14 socket head screw,Idler axles,Fasteners,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Idler axles
+16,M4x20 socket head screw,Cam bearing axles,Fasteners,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Cam bearing axles
+17,M4x25 socket head screw,Pinch arm pivots,Fasteners,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Pinch arm pivots
+18,M4x35 socket head screw,Frame tie,Fasteners,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Frame tie
+19,M2 hex nut,"Cam horn, crank pin",Fasteners,5,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; Cam horn, crank pin"
+20,M3 hex nut,Trapped in the plate feet,Fasteners,10,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Trapped in the plate feet
+21,M4 hex nut,"Axles, pivots, tie",Fasteners,9,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; Axles, pivots, tie"
+22,M3x6 heat-set insert,"6 in the jaws, 4 in the servo mount",Fasteners,10,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; 6 in the jaws, 4 in the servo mount"
+23,M2x4 heat-set insert,"Lids, drag screws, small servo mounts",Fasteners,13,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; Lids, drag screws, small servo mounts"
+24,ESP32 DevKit V1,Controller,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Controller
+25,A4988 stepper driver,One per NEMA 17,Electronics,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; One per NEMA 17
+26,LM2596 buck converter,"6.0 V jaw servo, 5.2 V small servos",Electronics,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; 6.0 V jaw servo, 5.2 V small servos"
+27,1000 uF 25 V capacitor,Drivers and servo rails,Electronics,4,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Drivers and servo rails
+28,"12 V battery, 5 A",Main power,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Main power
+29,DC barrel jack to wires,Battery lead,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Battery lead
+30,Inline fuse holder + 5 A fuse,On battery +,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; On battery +
+31,1:5 lever connector,12 V + and GND split,Electronics,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; 12 V + and GND split
+32,1:4 lever connector,5.2 V and GND to small servos,Electronics,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; 5.2 V and GND to small servos
+33,830-point breadboard,ESP32 and drivers,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; ESP32 and drivers
+34,Tactile push button,"Start, wire select, stop",Electronics,3,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,"owned; Start, wire select, stop"
+35,Dupont wires,Signals,Electronics,40,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; Signals
+36,USB-A to USB-C cable,ESP32 power and upload,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,owned; ESP32 power and upload
+37,base,PLA 117.0x62.0x9.5,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 117.0x62.0x9.5
+38,frame_down,PLA 112.0x64.5x9.5,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 112.0x64.5x9.5
+39,frame_up,PLA 79.0x39.2x5.2,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 79.0x39.2x5.2
+40,tie_spacer,PLA 8.0x8.0x20.9,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 8.0x8.0x20.9
+41,slug_tray,PLA 16.6x74.0x8.0,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 16.6x74.0x8.0
+42,selector_bracket,PLA 39.0x50.0x5.2,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 39.0x50.0x5.2
+43,jaw_left,PLA 97.5x42.9x20.7,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 97.5x42.9x20.7
+44,jaw_right,PLA 97.5x42.9x20.7,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 97.5x42.9x20.7
+45,clamp_bar,PLA 36.0x8.8x3.0,Printed parts,2,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 36.0x8.8x3.0
+46,blade_cam,PLA 35.5x35.4x10.0,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 35.5x35.4x10.0
+47,motor_plate,PLA 55.9x85.0x19.4,Printed parts,2,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 55.9x85.0x19.4
+48,pinch_arm,PLA 25.6x45.7x6.5,Printed parts,2,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 25.6x45.7x6.5
+49,lift_cam,PLA 20.2x20.7x5.6,Printed parts,2,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 20.2x20.7x5.6
+50,shuttle,PLA 38.3x25.2x31.3,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 38.3x25.2x31.3
+51,lid_nose,PLA 7.2x25.2x2.6,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 7.2x25.2x2.6
+52,lid_rear,PLA 13.3x25.2x4.1,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 13.3x25.2x4.1
+53,coupon,PLA 62.0x42.0x6.0,Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,print; PLA 62.0x42.0x6.0
+54,ESP32 DevKit V1 Type-C (already fitted),"Elegoo Type-C, ESP32-WROOM-32",Mini Factory link (Option A Wi-Fi + USB serial),1,Yes,Hardware tracker,,0.00,0.00,n/a,n/a,owned; Option A adds no hardware: Wi-Fi HTTP/MQTT and USB serial are on this board
+55,USB-A to USB-C cable (already listed),Pi USB-A [F] to bulkhead USB-C [F],Mini Factory link (Option B wired),1,Yes,Hardware tracker,,0.00,0.00,n/a,n/a,owned; reuse the existing cable between the hub and the bulkhead
+56,link_dock,"PLA 200.5x61.2x30.0, plate 3",Printed parts,1,Print (PLA),,,0.00,0.00,n/a,n/a,"print; holds the breadboard, rear wall has the USB-C bulkhead cutout"
+57,link_coupon,"PLA 70.0x30.0x4.0, plate 3",Printed parts,1,Print (PLA),,,0.00,0.00,n/a,n/a,"print; bulkhead fit coupon, openings 12.5 / 13.0 / 13.5 mm, screw pitch 17 mm"
+58,"Micro limit switch (V-153-1C25), blade-guard safety interlock",V-153-1C25,Safety / Interlock,1,Yes,Hardware tracker,,0.00,0.00,n/a,n/a,"owned (qty 10 in tracker); wired NC in series with E-stop on GPIO 4"
+59,"1000 uF 25 V electrolytic bulk capacitor (12 V & 6 V rails)",1000uF,Electronics,2,Yes,Hardware tracker,,0.00,0.00,n/a,n/a,"owned (qty 10 in tracker); prevents ESP32 brownouts during MG996R cut surge"
+,BUY-NOW COST (5 Buy lines sorted at top),,,,,,,,53.07,,,"Excludes 54 owned/printed lines. Live US vendor prices verified Jan 1, 2027."
+,LISTED LINE SUM (all priced lines),,,,,,,,53.07,,,"Sum of all Buy lines."

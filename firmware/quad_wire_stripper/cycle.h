@@ -12,7 +12,8 @@ constexpr float STRIP_MIN = 10.0f, STRIP_MAX = 20.0f;
 
 struct Job { int awg; float strip, length; };
 struct Gauge { int awg; float strip_deg, bite; };
-constexpr Gauge GAUGES[] = {{26, 107, 10}, {24, 100, 10}, {22, 92, 10}, {20, 84, 10}, {18, 69, 5}, {16, 52, 5}};
+// V4: optimized 174 deg cam angles & shorter bites (26-16 AWG) for >=2.0x feed-wheel grip margin
+constexpr Gauge GAUGES[] = {{26, 113.8f, 10}, {24, 105.8f, 8}, {22, 96.0f, 6}, {20, 85.1f, 5}, {18, 65.9f, 4}, {16, 47.1f, 3}};
 
 inline const Gauge *findGauge(int awg) {
   for (auto &g : GAUGES) if (g.awg == awg) return &g;

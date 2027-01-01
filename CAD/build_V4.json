@@ -1,0 +1,214 @@
+{
+  "version": "V4",
+  "parts": {
+    "base": {
+      "qty": 1,
+      "size_mm": [
+        117.0,
+        62.0,
+        9.5
+      ],
+      "vol_cm3": 37.99
+    },
+    "frame_down": {
+      "qty": 1,
+      "size_mm": [
+        112.0,
+        64.5,
+        9.4
+      ],
+      "vol_cm3": 17.18
+    },
+    "frame_up": {
+      "qty": 1,
+      "size_mm": [
+        79.0,
+        39.2,
+        4.5
+      ],
+      "vol_cm3": 11.11
+    },
+    "tie_spacer": {
+      "qty": 1,
+      "size_mm": [
+        8.0,
+        8.0,
+        22.5
+      ],
+      "vol_cm3": 0.8
+    },
+    "slug_tray": {
+      "qty": 1,
+      "size_mm": [
+        16.6,
+        74.0,
+        8.0
+      ],
+      "vol_cm3": 2.82
+    },
+    "selector_bracket": {
+      "qty": 1,
+      "size_mm": [
+        39.0,
+        50.0,
+        5.2
+      ],
+      "vol_cm3": 6.91
+    },
+    "jaw_left": {
+      "qty": 1,
+      "size_mm": [
+        97.5,
+        45.9,
+        22.3
+      ],
+      "vol_cm3": 28.59
+    },
+    "jaw_right": {
+      "qty": 1,
+      "size_mm": [
+        97.5,
+        45.9,
+        22.3
+      ],
+      "vol_cm3": 28.59
+    },
+    "clamp_bar": {
+      "qty": 2,
+      "size_mm": [
+        36.0,
+        8.8,
+        3.0
+      ],
+      "vol_cm3": 0.87
+    },
+    "blade_cam": {
+      "qty": 1,
+      "size_mm": [
+        35.4,
+        35.2,
+        15.0
+      ],
+      "vol_cm3": 12.07
+    },
+    "blade_guard": {
+      "qty": 1,
+      "size_mm": [
+        40.2,
+        18.2,
+        44.0
+      ],
+      "vol_cm3": 6.66
+    },
+    "motor_plate": {
+      "qty": 2,
+      "size_mm": [
+        60.9,
+        87.0,
+        19.4
+      ],
+      "vol_cm3": 14.3
+    },
+    "pinch_arm": {
+      "qty": 2,
+      "size_mm": [
+        25.6,
+        47.2,
+        6.5
+      ],
+      "vol_cm3": 2.96
+    },
+    "lift_cam": {
+      "qty": 2,
+      "size_mm": [
+        19.6,
+        20.0,
+        5.6
+      ],
+      "vol_cm3": 1.52
+    },
+    "shuttle": {
+      "qty": 1,
+      "size_mm": [
+        38.3,
+        25.2,
+        31.3
+      ],
+      "vol_cm3": 9.97
+    },
+    "lid_nose": {
+      "qty": 1,
+      "size_mm": [
+        7.2,
+        25.2,
+        2.6
+      ],
+      "vol_cm3": 0.46
+    },
+    "lid_rear": {
+      "qty": 1,
+      "size_mm": [
+        13.3,
+        25.2,
+        4.1
+      ],
+      "vol_cm3": 0.86
+    },
+    "coupon": {
+      "qty": 1,
+      "size_mm": [
+        62.0,
+        42.0,
+        6.0
+      ],
+      "vol_cm3": 12.81
+    },
+    "link_dock": {
+      "qty": 1,
+      "size_mm": [
+        200.5,
+        61.2,
+        30.0
+      ],
+      "vol_cm3": 39.21
+    },
+    "link_coupon": {
+      "qty": 1,
+      "size_mm": [
+        70.0,
+        30.0,
+        4.0
+      ],
+      "vol_cm3": 6.93
+    }
+  },
+  "plates": {
+    "QuadWireStripper_Plate01_P2S_PLA_0.4_V4": {
+      "count": 8,
+      "bounds_mm": [
+        237.2,
+        240.0,
+        19.4
+      ],
+      "fits_256": true
+    },
+    "QuadWireStripper_Plate02_P2S_PLA_0.4_V4": {
+      "count": 14,
+      "bounds_mm": [
+        169.6,
+        162.2,
+        44.0
+      ],
+      "fits_256": true
+    },
+    "QuadWireStripper_Plate03_P2S_PLA_0.4_V4": {
+      "count": 2,
+      "bounds_mm": [
+        206.5,
+        104.0,
+        30.0
+      ],
+      "fits_256": true
+    }
+  }
+}
